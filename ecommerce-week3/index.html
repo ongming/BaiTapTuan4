@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GreenLeaf Books | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['"Be Vietnam Pro"', 'ui-sans-serif', 'system-ui']
+                    },
+                    colors: {
+                        primary: '#0f766e',
+                        secondary: '#f97316'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-brand bg-slate-50 text-slate-900">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-lg font-semibold">
+                <span class="w-8 h-8 rounded-full bg-primary text-white grid place-items-center">GL</span>
+                GreenLeaf Books
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a class="hover:text-primary" href="index.html">Home</a>
+                <a class="hover:text-primary" href="search.html">Search</a>
+                <a class="hover:text-primary" href="search.html?sort=hot">Best Sellers</a>
+                <a class="hover:text-primary" href="#promo">Promotions</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="searchShortcut" class="hidden sm:flex items-center gap-2 px-3 py-2 text-sm rounded-full bg-slate-100 hover:bg-slate-200">
+                    Search books
+                </button>
+                <a href="search.html" class="relative">
+                    <span class="w-10 h-10 rounded-full bg-slate-900 text-white grid place-items-center">Cart</span>
+                    <span id="cartBadge" class="absolute -top-1 -right-1 text-xs bg-secondary text-white rounded-full px-2">0</span>
+                </a>
+                <div id="authArea" class="flex items-center gap-2"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+            <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-6 items-stretch">
+                <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white min-h-[320px]">
+                    <div id="heroSlides" class="h-full"></div>
+                    <div class="absolute bottom-6 left-6 flex gap-2" id="heroDots"></div>
+                </div>
+                <div class="grid gap-4">
+                    <div class="rounded-3xl bg-primary text-white p-6 flex flex-col justify-between">
+                        <div>
+                            <p class="uppercase tracking-widest text-xs">Member deal</p>
+                            <h2 class="text-2xl font-semibold mt-2">Flash Sale 48h</h2>
+                            <p class="text-sm text-white/80 mt-2">Up to 30% off for hot titles.</p>
+                        </div>
+                        <div class="flex items-center gap-3 mt-6">
+                            <div class="bg-white/15 px-3 py-2 rounded-full text-sm" id="countdown">00:00:00</div>
+                            <a href="search.html?sort=hot" class="px-4 py-2 rounded-full bg-white text-primary text-sm font-semibold">Shop now</a>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl bg-white p-6 border border-slate-200">
+                        <h3 class="text-lg font-semibold">Member Corner</h3>
+                        <p id="memberGreeting" class="text-sm text-slate-600 mt-2">Login to unlock member perks.</p>
+                        <div class="flex gap-2 mt-4">
+                            <a href="login.html" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm">Login</a>
+                            <a href="login.html" class="px-4 py-2 rounded-full bg-slate-100 text-slate-900 text-sm">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="promo" class="max-w-6xl mx-auto px-4 py-8">
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="rounded-3xl bg-white p-6 border border-slate-200">
+                    <p class="text-xs uppercase tracking-widest text-slate-500">New season</p>
+                    <h3 class="text-xl font-semibold mt-2">Fresh arrivals weekly</h3>
+                    <p class="text-sm text-slate-600 mt-2">Curated reads for learning and life.</p>
+                </div>
+                <div class="rounded-3xl bg-white p-6 border border-slate-200">
+                    <p class="text-xs uppercase tracking-widest text-slate-500">Free shipping</p>
+                    <h3 class="text-xl font-semibold mt-2">Orders over 300k</h3>
+                    <p class="text-sm text-slate-600 mt-2">Fast delivery in major cities.</p>
+                </div>
+                <div class="rounded-3xl bg-white p-6 border border-slate-200">
+                    <p class="text-xs uppercase tracking-widest text-slate-500">Loyalty</p>
+                    <h3 class="text-xl font-semibold mt-2">Collect points</h3>
+                    <p class="text-sm text-slate-600 mt-2">Earn rewards every purchase.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold">Newest picks</h2>
+                <a href="search.html?sort=newest" class="text-sm text-primary">View all</a>
+            </div>
+            <div id="newestGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold">Best sellers</h2>
+                <a href="search.html?sort=hot" class="text-sm text-primary">View all</a>
+            </div>
+            <div id="hotGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-600 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+            <p>GreenLeaf Books | Book Store 2026</p>
+            <p>Email: support@greenleaf.test | Phone: 0900 000 111</p>
+        </div>
+    </footer>
+
+    <script src="data/products.js"></script>
+    <script>
+        const heroData = [
+            {
+                title: 'Read smarter, live brighter',
+                desc: 'Curated books for skills and mindset.',
+                cta: 'Explore now',
+                link: 'search.html?category=ky-nang',
+                image: 'https://picsum.photos/seed/banner1/1200/700'
+            },
+            {
+                title: 'Stories that stay with you',
+                desc: 'Literature that inspires every day.',
+                cta: 'Browse novels',
+                link: 'search.html?category=van-hoc',
+                image: 'https://picsum.photos/seed/banner2/1200/700'
+            },
+            {
+                title: 'Smart reads for young minds',
+                desc: 'Playful learning for kids and families.',
+                cta: 'For kids',
+                link: 'search.html?category=thieu-nhi',
+                image: 'https://picsum.photos/seed/banner3/1200/700'
+            }
+        ];
+
+        const heroSlides = document.getElementById('heroSlides');
+        const heroDots = document.getElementById('heroDots');
+        let currentHero = 0;
+
+        function renderHero() {
+            const slide = heroData[currentHero];
+            heroSlides.innerHTML = `
+                <div class="absolute inset-0">
+                    <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover opacity-70" />
+                </div>
+                <div class="relative z-10 h-full p-8 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-white/70">Weekly highlight</p>
+                        <h1 class="text-3xl lg:text-4xl font-semibold mt-3">${slide.title}</h1>
+                        <p class="text-sm text-white/80 mt-3 max-w-sm">${slide.desc}</p>
+                    </div>
+                    <div>
+                        <a href="${slide.link}" class="inline-flex px-5 py-3 rounded-full bg-white text-slate-900 text-sm font-semibold">
+                            ${slide.cta}
+                        </a>
+                    </div>
+                </div>
+            `;
+            heroDots.innerHTML = heroData.map((_, index) => {
+                const active = index === currentHero ? 'bg-white' : 'bg-white/40';
+                return `<span class="w-2.5 h-2.5 rounded-full ${active}"></span>`;
+            }).join('');
+        }
+
+        function startHero() {
+            renderHero();
+            setInterval(() => {
+                currentHero = (currentHero + 1) % heroData.length;
+                renderHero();
+            }, 4500);
+        }
+
+        function getCurrentUser() {
+            const raw = localStorage.getItem('currentUser');
+            return raw ? JSON.parse(raw) : null;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('cart');
+            window.location.href = 'login.html';
+        }
+
+        function formatPrice(value) {
+            return new Intl.NumberFormat('vi-VN').format(value) + ' VND';
+        }
+
+        function getCartCount() {
+            const raw = localStorage.getItem('cart');
+            if (!raw) return 0;
+            try {
+                const items = JSON.parse(raw);
+                return items.reduce((sum, item) => sum + (item.qty || 0), 0);
+            } catch {
+                return 0;
+            }
+        }
+
+        function renderAuth() {
+            const authArea = document.getElementById('authArea');
+            const memberGreeting = document.getElementById('memberGreeting');
+            const user = getCurrentUser();
+
+            if (user) {
+                const name = user.fullName || user.name || user.email || 'Member';
+                const initial = name.trim().charAt(0).toUpperCase();
+                authArea.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-9 h-9 rounded-full bg-primary text-white grid place-items-center">${initial}</span>
+                        <div class="text-sm">
+                            <p class="font-semibold">${name}</p>
+                            <button id="logoutBtn" class="text-xs text-slate-500 hover:text-primary">Logout</button>
+                        </div>
+                    </div>
+                `;
+                memberGreeting.textContent = `Welcome back, ${name}.`; 
+                document.querySelector('#memberGreeting + .flex').classList.add('hidden');
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                authArea.innerHTML = `
+                    <a href="login.html" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm">Login</a>
+                `;
+            }
+        }
+
+        function createCard(product) {
+            return `
+                <article class="rounded-3xl bg-white p-4 border border-slate-200">
+                    <a href="product-detail.html?id=${product.id}" class="block">
+                        <div class="rounded-2xl overflow-hidden bg-slate-100">
+                            <img src="${product.images[0]}" alt="${product.name}" class="w-full h-44 object-cover" />
+                        </div>
+                        <div class="mt-3">
+                            <p class="text-xs text-slate-500">${product.categoryName}</p>
+                            <h3 class="font-semibold">${product.name}</h3>
+                            <p class="text-sm text-primary font-semibold mt-1">${formatPrice(product.price)}</p>
+                        </div>
+                    </a>
+                    <div class="flex items-center justify-between mt-3 text-xs text-slate-500">
+                        <span>Rating ${product.rating}</span>
+                        <span>Sold ${product.soldCount}</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderGrids() {
+            const newest = [...PRODUCTS]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 8);
+            const hot = [...PRODUCTS]
+                .sort((a, b) => b.soldCount - a.soldCount)
+                .slice(0, 8);
+
+            document.getElementById('newestGrid').innerHTML = newest.map(createCard).join('');
+            document.getElementById('hotGrid').innerHTML = hot.map(createCard).join('');
+        }
+
+        function startCountdown() {
+            const countdown = document.getElementById('countdown');
+            const end = Date.now() + 1000 * 60 * 60 * 24;
+            setInterval(() => {
+                const diff = Math.max(0, end - Date.now());
+                const hours = String(Math.floor(diff / 3600000)).padStart(2, '0');
+                const minutes = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                const seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+                countdown.textContent = `${hours}:${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        document.getElementById('searchShortcut').addEventListener('click', () => {
+            window.location.href = 'search.html';
+        });
+
+        document.getElementById('cartBadge').textContent = getCartCount();
+        startHero();
+        renderAuth();
+        renderGrids();
+        startCountdown();
+    </script>
+</body>
+</html>

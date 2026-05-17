@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GreenLeaf Books | Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['"Be Vietnam Pro"', 'ui-sans-serif', 'system-ui']
+                    },
+                    colors: {
+                        primary: '#0f766e',
+                        secondary: '#f97316'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-brand bg-slate-50 text-slate-900">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-lg font-semibold">
+                <span class="w-8 h-8 rounded-full bg-primary text-white grid place-items-center">GL</span>
+                GreenLeaf Books
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a class="hover:text-primary" href="index.html">Home</a>
+                <a class="hover:text-primary" href="search.html">Search</a>
+                <a class="hover:text-primary" href="search.html?sort=hot">Best Sellers</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="text-sm text-slate-600 hover:text-primary">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <aside class="lg:w-72 bg-white border border-slate-200 rounded-3xl p-5">
+                <div class="mb-4">
+                    <label class="text-xs text-slate-500">Keyword</label>
+                    <input id="keywordInput" class="mt-2 w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm" placeholder="Search title" />
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Category</p>
+                    <div id="categoryFilters" class="mt-2 space-y-2 text-sm"></div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Price range</p>
+                    <div class="mt-2 space-y-2 text-sm">
+                        <label class="flex items-center gap-2"><input type="checkbox" value="0-100" class="price-filter" />0 - 100k</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="100-200" class="price-filter" />100k - 200k</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="200-999" class="price-filter" />200k+</label>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Author</p>
+                    <div id="authorFilters" class="mt-2 space-y-2 text-sm"></div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Status</p>
+                    <div class="mt-2 space-y-2 text-sm">
+                        <label class="flex items-center gap-2"><input type="checkbox" id="saleFilter" />On sale</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" id="stockFilter" />In stock</label>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Rating</p>
+                    <div class="mt-2 space-y-2 text-sm">
+                        <label class="flex items-center gap-2"><input type="checkbox" value="3" class="rating-filter" />3+ stars</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="4" class="rating-filter" />4+ stars</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" value="5" class="rating-filter" />5 stars</label>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-500">Color</p>
+                    <div id="colorFilters" class="mt-2 flex flex-wrap gap-2"></div>
+                </div>
+
+                <button id="clearFilters" class="w-full px-4 py-2 rounded-full bg-slate-100 text-sm">Clear filters</button>
+            </aside>
+
+            <section class="flex-1">
+                <div class="bg-white border border-slate-200 rounded-3xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-semibold">Search results</h1>
+                        <p class="text-sm text-slate-500" id="resultCount">0 items</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-sm text-slate-500">Sort</label>
+                        <select id="sortSelect" class="rounded-2xl border border-slate-200 px-3 py-2 text-sm">
+                            <option value="newest">Newest</option>
+                            <option value="hot">Best sellers</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating">Top rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="resultsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+                <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-3xl p-6 text-center text-sm text-slate-500 mt-4">
+                    No results found. Try different filters.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-600 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+            <p>GreenLeaf Books | Book Store 2026</p>
+            <p>Email: support@greenleaf.test | Phone: 0900 000 111</p>
+        </div>
+    </footer>
+
+    <script src="data/products.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const keywordParam = urlParams.get('q') || '';
+        const categoryParam = urlParams.get('category') || '';
+        const sortParam = urlParams.get('sort') || 'newest';
+
+        const keywordInput = document.getElementById('keywordInput');
+        const resultsGrid = document.getElementById('resultsGrid');
+        const resultCount = document.getElementById('resultCount');
+        const emptyState = document.getElementById('emptyState');
+        const sortSelect = document.getElementById('sortSelect');
+        const categoryFilters = document.getElementById('categoryFilters');
+        const authorFilters = document.getElementById('authorFilters');
+        const colorFilters = document.getElementById('colorFilters');
+
+        keywordInput.value = keywordParam;
+        sortSelect.value = sortParam;
+
+        function formatPrice(value) {
+            return new Intl.NumberFormat('vi-VN').format(value) + ' VND';
+        }
+
+        function createCard(product) {
+            return `
+                <article class="rounded-3xl bg-white p-4 border border-slate-200">
+                    <a href="product-detail.html?id=${product.id}" class="block">
+                        <div class="rounded-2xl overflow-hidden bg-slate-100">
+                            <img src="${product.images[0]}" alt="${product.name}" class="w-full h-44 object-cover" />
+                        </div>
+                        <div class="mt-3">
+                            <p class="text-xs text-slate-500">${product.categoryName}</p>
+                            <h3 class="font-semibold">${product.name}</h3>
+                            <p class="text-sm text-primary font-semibold mt-1">${formatPrice(product.price)}</p>
+                        </div>
+                    </a>
+                    <div class="flex items-center justify-between mt-3 text-xs text-slate-500">
+                        <span>Rating ${product.rating}</span>
+                        <span>Sold ${product.soldCount}</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function uniqueValues(list, key) {
+            return [...new Set(list.map((item) => item[key]))];
+        }
+
+        function renderFilters() {
+            categoryFilters.innerHTML = CATEGORIES.map((cat) => {
+                const checked = cat.id === categoryParam ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" value="${cat.id}" class="category-filter" ${checked} />
+                        ${cat.name}
+                    </label>
+                `;
+            }).join('');
+
+            const authors = uniqueValues(PRODUCTS, 'author');
+            authorFilters.innerHTML = authors.map((author) => `
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" value="${author}" class="author-filter" />
+                    ${author}
+                </label>
+            `).join('');
+
+            const colors = uniqueValues(PRODUCTS.flatMap((item) => item.colors || []), '');
+            const colorList = colors.filter(Boolean);
+            colorFilters.innerHTML = colorList.map((color) => `
+                <label class="px-3 py-1 rounded-full border border-slate-200 text-xs cursor-pointer">
+                    <input type="checkbox" value="${color}" class="color-filter" />
+                    ${color}
+                </label>
+            `).join('');
+        }
+
+        function getActiveFilters() {
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked')).map((el) => el.value);
+            const selectedAuthors = Array.from(document.querySelectorAll('.author-filter:checked')).map((el) => el.value);
+            const selectedColors = Array.from(document.querySelectorAll('.color-filter:checked')).map((el) => el.value);
+            const selectedPrices = Array.from(document.querySelectorAll('.price-filter:checked')).map((el) => el.value);
+            const selectedRatings = Array.from(document.querySelectorAll('.rating-filter:checked')).map((el) => Number(el.value));
+
+            return {
+                keyword: keywordInput.value.trim().toLowerCase(),
+                categories: selectedCategories,
+                authors: selectedAuthors,
+                colors: selectedColors,
+                prices: selectedPrices,
+                ratings: selectedRatings,
+                saleOnly: document.getElementById('saleFilter').checked,
+                stockOnly: document.getElementById('stockFilter').checked
+            };
+        }
+
+        function applyFilters(list, filters) {
+            return list.filter((item) => {
+                const matchKeyword = !filters.keyword || item.name.toLowerCase().includes(filters.keyword);
+                const matchCategory = !filters.categories.length || filters.categories.includes(item.category);
+                const matchAuthor = !filters.authors.length || filters.authors.includes(item.author);
+                const matchColor = !filters.colors.length || (item.colors || []).some((color) => filters.colors.includes(color));
+                const matchSale = !filters.saleOnly || item.isSale;
+                const matchStock = !filters.stockOnly || item.stock > 0;
+
+                const matchPrice = !filters.prices.length || filters.prices.some((range) => {
+                    const [min, max] = range.split('-').map(Number);
+                    const priceInRange = item.price >= min * 1000 && item.price < max * 1000;
+                    return priceInRange;
+                });
+
+                const matchRating = !filters.ratings.length || filters.ratings.some((rating) => item.rating >= rating);
+
+                return matchKeyword && matchCategory && matchAuthor && matchColor && matchSale && matchStock && matchPrice && matchRating;
+            });
+        }
+
+        function applySort(list, sort) {
+            const sorted = [...list];
+            if (sort === 'hot') {
+                sorted.sort((a, b) => b.soldCount - a.soldCount);
+            } else if (sort === 'price-asc') {
+                sorted.sort((a, b) => a.price - b.price);
+            } else if (sort === 'price-desc') {
+                sorted.sort((a, b) => b.price - a.price);
+            } else if (sort === 'rating') {
+                sorted.sort((a, b) => b.rating - a.rating);
+            } else {
+                sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            }
+            return sorted;
+        }
+
+        function renderResults() {
+            const filters = getActiveFilters();
+            let filtered = applyFilters(PRODUCTS, filters);
+            filtered = applySort(filtered, sortSelect.value);
+
+            resultsGrid.innerHTML = filtered.map(createCard).join('');
+            resultCount.textContent = `${filtered.length} items`;
+            emptyState.classList.toggle('hidden', filtered.length > 0);
+        }
+
+        function initEvents() {
+            document.querySelectorAll('input, select').forEach((input) => {
+                input.addEventListener('input', renderResults);
+                input.addEventListener('change', renderResults);
+            });
+
+            document.getElementById('clearFilters').addEventListener('click', () => {
+                document.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+                    input.checked = false;
+                });
+                keywordInput.value = '';
+                sortSelect.value = 'newest';
+                renderResults();
+            });
+        }
+
+        renderFilters();
+        initEvents();
+        renderResults();
+    </script>
+</body>
+</html>

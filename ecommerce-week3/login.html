@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GreenLeaf Books | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['"Be Vietnam Pro"', 'ui-sans-serif', 'system-ui']
+                    },
+                    colors: {
+                        primary: '#0f766e',
+                        secondary: '#f97316'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-brand bg-slate-50 text-slate-900">
+    <main class="min-h-screen flex items-center justify-center px-4">
+        <div class="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6">
+            <h1 class="text-2xl font-semibold">Member Login</h1>
+            <p class="text-sm text-slate-500 mt-1">Simple localStorage login for demo.</p>
+            <form id="loginForm" class="mt-6 space-y-4">
+                <div>
+                    <label class="text-xs text-slate-500">Full name</label>
+                    <input name="fullName" required class="mt-2 w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm" placeholder="Your name" />
+                </div>
+                <div>
+                    <label class="text-xs text-slate-500">Email</label>
+                    <input name="email" type="email" required class="mt-2 w-full rounded-2xl border border-slate-200 px-3 py-2 text-sm" placeholder="you@email.com" />
+                </div>
+                <button class="w-full px-4 py-3 rounded-full bg-slate-900 text-white text-sm">Login</button>
+            </form>
+            <p class="text-xs text-slate-400 mt-4">This file is added for quick testing. Replace with your previous login page if needed.</p>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const user = {
+                fullName: formData.get('fullName'),
+                email: formData.get('email')
+            };
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

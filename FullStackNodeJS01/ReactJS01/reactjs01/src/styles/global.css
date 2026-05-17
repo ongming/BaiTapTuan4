@@ -1,0 +1,20 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-primary: #0f766e;
+    --brand-secondary: #f97316;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+#root {
+    min-height: 100vh;
+}
